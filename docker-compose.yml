@@ -1,0 +1,10 @@
+services:
+  hub:
+    build: .
+    container_name: arthurp-hub
+    ports:
+      - "3000:3000"
+    environment:
+      BIND_ADDR: 0.0.0.0:3000
+      RUST_LOG: info
+    restart: unless-stopped

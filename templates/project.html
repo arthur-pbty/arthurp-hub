@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}{{ p.title }} | ArthurP.fr{% endblock %}
+{% block description %}{{ p.tagline }}{% endblock %}
+{% block canonical %}https://arthurp.fr/projets/{{ p.slug }}{% endblock %}
+{% block og_title %}{{ p.title }} — ArthurP.fr{% endblock %}
+{% block og_description %}{{ p.tagline }}{% endblock %}
+{% block og_url %}https://arthurp.fr/projets/{{ p.slug }}{% endblock %}
+
+{% block content %}
+<article class="project">
+  <nav class="breadcrumb"><a href="/#projets">← Tous les projets</a></nav>
+
+  <header class="project-header">
+    <div class="project-meta">
+      <span class="badge">{{ p.category }}</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span>En ligne</span>
+    </div>
+    <h1>{{ p.title }}</h1>
+    <p class="lead">{{ p.tagline }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ p.url }}" rel="noopener noreferrer">Visiter le site ↗</a>
+      {% if has_github %}
+      <a class="btn" href="{{ p.github_url }}" rel="noopener noreferrer">Code source (GitHub) ↗</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="gallery" aria-label="Aperçus du projet">
+    {% for s in screenshots %}
+    <img src="{{ s }}" alt="Aperçu de {{ p.title }}" width="800" height="500" loading="lazy" decoding="async">
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Présentation</h2>
+    <p>{{ p.description }}</p>
+  </section>
+
+  <section>
+    <h2>Fonctionnalités</h2>
+    <ul class="feature-list">
+      {% for f in p.features %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Idéal pour</h2>
+    <ul class="usecase-list">
+      {% for u in p.use_cases %}<li>{{ u }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Technologies</h2>
+    <div class="chips">
+      {% for t in p.tech_stack %}<span class="chip">{{ t }}</span>{% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      {% for item in p.faq %}
+      <details>
+        <summary>{{ item.question }}</summary>
+        <p>{{ item.answer }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+</article>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Page introuvable | ArthurP.fr{% endblock %}
+{% block extra_head %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block content %}
+<section class="notfound">
+  <p class="nf-code">404</p>
+  <h1>Page introuvable</h1>
+  <p class="lead">La page demandée n'existe pas ou plus. <a href="/">Retour à l'accueil</a>.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}ArthurP.fr — Outils et projets web gratuits, sans inscription{% endblock %}
+{% block description %}Hub d'outils et de projets web gratuits créés par ArthurP : productivité, éducation, utilitaires et jeux. Sans inscription, sans publicité, sans traqueur.{% endblock %}
+{% block og_title %}ArthurP.fr — Outils et projets web gratuits{% endblock %}
+{% block og_description %}{{ count }} outils web gratuits, sans inscription et sans collecte de données.{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Le hub des projets <span class="accent">ArthurP</span></h1>
+  <p class="lead">{{ count }} outils et projets web gratuits, hébergés et maintenus par ArthurP. Pas de compte, pas de publicité, pas de pistage — juste des outils utiles.</p>
+</section>
+
+<section id="projets" class="grid" aria-label="Tous les projets">
+  {% for p in projects %}
+  <a class="card" href="/projets/{{ p.slug }}">
+    <div class="card-head">
+      <span class="badge">{{ p.category }}</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span>En ligne</span>
+    </div>
+    <h2>{{ p.title }}</h2>
+    <p class="card-desc">{{ p.tagline }}</p>
+    <span class="card-more">Découvrir →</span>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="about">
+  <h2>Pourquoi ce hub ?</h2>
+  <p>Chaque outil est un projet indépendant, développé pour être simple, rapide et respectueux de votre vie privée. Ce site lui-même est écrit en Rust : un seul binaire, zéro JavaScript côté client, templates compilés et vérifiés à la compilation.</p>
+</section>
+
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}

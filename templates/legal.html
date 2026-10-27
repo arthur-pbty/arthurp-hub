@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | ArthurP.fr{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block canonical %}https://arthurp.fr/legal/{{ page.slug }}{% endblock %}
+{% block og_title %}{{ page.title }} — ArthurP.fr{% endblock %}
+{% block og_description %}{{ page.description }}{% endblock %}
+{% block og_url %}https://arthurp.fr/legal/{{ page.slug }}{% endblock %}
+
+{% block content %}
+<article class="legal">
+  <nav class="breadcrumb"><a href="/">← Retour à l'accueil</a></nav>
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.intro }}</p>
+  {% for s in page.sections %}
+  <section>
+    <h2>{{ s.heading }}</h2>
+    {% for para in s.paragraphs %}<p>{{ para }}</p>{% endfor %}
+    <ul>
+      {% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</article>
+{% endblock %}

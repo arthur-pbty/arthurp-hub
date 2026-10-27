@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ArthurP.fr — Outils et projets web gratuits{% endblock %}</title>
+  <meta name="description" content="{% block description %}Hub d'outils et de projets web gratuits par ArthurP : productivité, éducation, utilitaires. Sans inscription, sans traqueur.{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://arthurp.fr/{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ArthurP.fr">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="{% block og_title %}ArthurP.fr — Outils et projets web gratuits{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Hub d'outils et de projets web gratuits, sans inscription et sans traqueur.{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}https://arthurp.fr/{% endblock %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+      <nav aria-label="Navigation principale">
+        <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>ArthurP<span class="brand-tld">.fr</span></a>
+        <div class="nav-links">
+          <a href="/#projets">Projets</a>
+          <a href="/legal/mentions-legales">Mentions légales</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+  {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>© {{ year }} ArthurP · Fait avec Rust · <a href="/legal/cgu">CGU</a> · <a href="/legal/confidentialite">Confidentialité</a> · <a href="/legal/mentions-legales">Mentions légales</a></p>
+  </footer>
+</body>
+</html>

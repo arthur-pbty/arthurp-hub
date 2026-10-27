@@ -1,0 +1,21 @@
+[package]
+name = "arthurp-hub"
+version = "1.0.0"
+edition = "2021"
+description = "Hub arthurp.fr — portage Rust (Axum + Askama), binaire unique, zéro JS"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal"] }
+askama = "0.12"
+tower-http = { version = "0.6", features = ["compression-full", "trace"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
